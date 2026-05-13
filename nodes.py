@@ -1,5 +1,13 @@
 import torch
-from torchao.quantization import float8_weight_only, int8_weight_only, quantize_
+try:
+    from torchao.quantization import float8_weight_only, int8_weight_only, quantize_
+except ImportError:
+    # torchao >= 0.10 renamed the factory functions to Config classes.
+    from torchao.quantization import (
+        Float8WeightOnlyConfig as float8_weight_only,
+        Int8WeightOnlyConfig as int8_weight_only,
+        quantize_,
+    )
 from comfy.model_patcher import ModelPatcher
 from comfy.sd import VAE
 import types
